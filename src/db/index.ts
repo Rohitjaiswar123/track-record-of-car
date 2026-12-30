@@ -13,7 +13,7 @@ export function getDb(): NodePgDatabase<typeof schema> {
     const connectionString = getRequiredEnv("DATABASE_URL");
     globalForDb.pool = new Pool({
       connectionString,
-      ssl: connectionString.includes("supabase.co")
+      ssl: connectionString.includes("supabase.")
         ? { rejectUnauthorized: false }
         : undefined,
     });
